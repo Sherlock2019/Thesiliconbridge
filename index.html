@@ -4268,37 +4268,34 @@ body.no-disclaimer .disclaimer-bar { display: none; }
   .grid--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 
-/* --- <= 1199.98px : mobile nav ----------------------------------------- */
-/* Eight primary links plus two CTAs need ~1400px; collapse before that so the
-   bar can never clip its own buttons. */
-@media (max-width: 1199.98px) {
+/* --- navigation collapse ----------------------------------------------- */
+/* The five story labels are long ("CURRENT PROJECTS & EXAMPLES"): the full row
+   plus the CTA needs ~1500px. Below that the links move into the drawer, but
+   the CTA stays in the bar so it is never lost on a laptop. */
+@media (max-width: 1499.98px) {
   .nav__links { display: none; }
 
   .nav__toggle { display: inline-grid; }
 
   .nav__mobile { display: block; }
 
-  .nav__actions .btn { display: none; }
-
   .nav__actions .nav__toggle { display: inline-grid; }
 }
 
-@media (min-width: 1200px) {
+/* Phones: the bar keeps only the logo and the burger; the CTA is pinned in
+   the drawer instead. */
+@media (max-width: 599.98px) {
+  .nav__actions .btn { display: none; }
+}
+
+@media (min-width: 1500px) {
   .nav__toggle { display: none; }
 
   .nav__mobile { display: none !important; }
-}
 
-/* Below 1600px only the primary CTA fits alongside the eight-link row. */
-@media (min-width: 1200px) and (max-width: 1599.98px) {
-  .nav__actions .btn--ghost { display: none; }
+  .nav__inner { max-width: 1460px; }
 
-  .nav__links { gap: clamp(.5rem, 1.1vw, .95rem); }
-}
-
-/* Above 1600px give the bar its own wider track so both CTAs sit comfortably. */
-@media (min-width: 1600px) {
-  .nav__inner { max-width: 1560px; }
+  .nav__links { gap: clamp(.5rem, 1.1vw, 1.1rem); }
 }
 
 /* --- <= 899.98px : bridge + transform + pipeline stack ------------------ */
