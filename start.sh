@@ -11,20 +11,40 @@
 
 set -euo pipefail
 
+ORIG_ARGS=("$@")
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PIDFILE="$ROOT/.server.pid"
 LOGFILE="$ROOT/server.log"
 PORT=80
 DAEMON=0
 
+# A server started on port 80 runs as root, so stopping it may need sudo too.
+stop_server() {
+  local pid
+  [[ -f "$PIDFILE" ]] || { echo "not running."; return 0; }
+  pid="$(cat "$PIDFILE" 2>/dev/null || true)"
+  if [[ -z "$pid" || ! -d "/proc/$pid" ]]; then
+    rm -f "$PIDFILE" 2>/dev/null || sudo rm -f "$PIDFILE" 2>/dev/null || true
+    echo "not running."
+    return 0
+  fi
+  if ! kill "$pid" 2>/dev/null; then
+    if command -v sudo >/dev/null 2>&1 && sudo kill "$pid" 2>/dev/null; then
+      : # stopped with elevated privileges
+    else
+      echo "could not stop pid $pid — try: sudo kill $pid" >&2
+      return 1
+    fi
+  fi
+  rm -f "$PIDFILE" 2>/dev/null || sudo rm -f "$PIDFILE" 2>/dev/null || true
+  echo "stopped."
+}
+
 while getopts ":p:dsh" opt; do
   case "$opt" in
     p) PORT="$OPTARG" ;;
     d) DAEMON=1 ;;
-    s) if [[ -f "$PIDFILE" ]] && kill -0 "$(cat "$PIDFILE")" 2>/dev/null; then
-         kill "$(cat "$PIDFILE")"; rm -f "$PIDFILE"; echo "stopped."
-       else rm -f "$PIDFILE"; echo "not running."; fi
-       exit 0 ;;
+    s) stop_server; exit 0 ;;
     h) sed -n '2,11p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'; exit 0 ;;
     *) echo "usage: $0 [-p PORT] [-d] [-s]" >&2; exit 2 ;;
   esac
@@ -32,8 +52,15 @@ done
 
 [[ -f "$ROOT/index.html" ]] || { echo "error: index.html not found in $ROOT" >&2; exit 1; }
 
+# Ports below 1024 need root. Re-run ourselves under sudo rather than making
+# the caller retype the command. After the exec we are root, so this cannot loop.
 if [[ "$PORT" -lt 1024 && "${EUID:-$(id -u)}" -ne 0 ]]; then
-  echo "error: port $PORT needs root — run: sudo $0 $*" >&2
+  if command -v sudo >/dev/null 2>&1; then
+    echo "port $PORT needs root — re-running with sudo..."
+    exec sudo -- "$0" "${ORIG_ARGS[@]+"${ORIG_ARGS[@]}"}"
+  fi
+  echo "error: port $PORT needs root and sudo is not available." >&2
+  echo "       run as root, or pick an unprivileged port: $0 -p 8080" >&2
   exit 1
 fi
 
