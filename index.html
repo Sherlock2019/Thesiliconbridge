@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23102A43'/%3E%3Cpath d='M8 20h4V12h8v8h4' stroke='%234FA3D1' stroke-width='2.2' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Crect x='12.5' y='12.5' width='7' height='7' rx='1.4' fill='%234FA3D1'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23FFFFFF'/%3E%3Cg stroke-width='1.7' stroke-linecap='round' fill='none'%3E%3Cg stroke='%231B4F9C'%3E%3Cline x1='7' y1='7' x2='7' y2='25'/%3E%3Cline x1='2.5' y1='25' x2='7' y2='10'/%3E%3Cline x1='11.5' y1='25' x2='7' y2='10'/%3E%3C/g%3E%3Cg stroke='%23F0A81E'%3E%3Cline x1='16' y1='7' x2='16' y2='25'/%3E%3Cline x1='11.5' y1='25' x2='16' y2='10'/%3E%3Cline x1='20.5' y1='25' x2='16' y2='10'/%3E%3C/g%3E%3Cg stroke='%23D7263D'%3E%3Cline x1='25' y1='7' x2='25' y2='25'/%3E%3Cline x1='20.5' y1='25' x2='25' y2='10'/%3E%3Cline x1='29.5' y1='25' x2='25' y2='10'/%3E%3C/g%3E%3C/g%3E%3Cline x1='2' y1='26' x2='30' y2='26' stroke='%2316386B' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E">
 <style>
 /* ==========================================================================
    SiliconBridge -- Design System
@@ -809,34 +809,16 @@ a.chip { cursor: pointer; }
 
 .nav__logo:hover { color: var(--blue-600); }
 
+/* Three cable-stayed bridge pylons in navy / gold / red. */
 .nav__logo-mark {
   position: relative;
-  width: 36px;
-  height: 36px;
+  width: 62px;
+  height: 26px;
   flex: 0 0 auto;
-  display: grid;
-  place-items: center;
-  border-radius: 9px;
-  background: var(--navy);
-  color: var(--on-dark-strong);
-  font-size: var(--fs-sm);
-  font-weight: 800;
-  letter-spacing: 0;
-  overflow: hidden;
+  display: block;
 }
 
-.nav__logo-mark .icon { width: 20px; height: 20px; }
-
-.nav__logo-mark::after {
-  content: "";
-  position: absolute;
-  right: -6px;
-  bottom: -6px;
-  width: 14px;
-  height: 14px;
-  background: var(--gold);
-  transform: rotate(45deg);
-}
+.nav__logo-mark svg { width: 100%; height: 100%; display: block; overflow: visible; }
 
 .nav__links {
   display: flex;
@@ -5191,6 +5173,121 @@ body.no-disclaimer .disclaimer-bar { display: none; }
   .ecotable tbody tr.is-here td:first-child { box-shadow: none; }
 }
 
+/* ==========================================================================
+   21 - BRAND ACCENTS  (logo colours, orange CTA, before/after emphasis)
+   ========================================================================== */
+
+:root {
+  --brand-blue: #1B4F9C;
+  --brand-gold: #F0A81E;
+  --brand-red:  #D7263D;
+  --amazon:      #FF9900;
+  --amazon-dark: #E38A00;
+  --amazon-ink:  #0B1F33;
+  --before-red:   #C2213A;
+  --before-tint:  #FDF2F4;
+  --after-green:  #17795E;
+  --after-tint:   #F0FAF6;
+}
+
+/* the three logo colours as a hairline under the sticky bar */
+.nav {
+  border-bottom: 0;
+  box-shadow: inset 0 -1px 0 var(--line);
+}
+
+.nav::after {
+  content: "";
+  display: block;
+  height: 3px;
+  background: linear-gradient(90deg,
+    var(--brand-blue) 0%, var(--brand-blue) 33%,
+    var(--brand-gold) 33%, var(--brand-gold) 66%,
+    var(--brand-red) 66%, var(--brand-red) 100%);
+}
+
+.nav__logo { gap: .55rem; }
+
+.nav__link { font-weight: 700; }
+
+.nav__link:hover { color: var(--brand-blue); }
+
+/* active item gets the gold rule from the logo */
+.nav__link.is-active { color: var(--navy); }
+
+.nav__link.is-active::after {
+  background: var(--brand-gold);
+  height: 3px;
+}
+
+/* --- the CTA: Amazon orange, the loudest thing in the bar ---------------- */
+
+.nav__actions .btn--primary,
+.btn--cta {
+  background: var(--amazon);
+  border-color: var(--amazon);
+  color: var(--amazon-ink);
+  font-weight: 800;
+  letter-spacing: .02em;
+  box-shadow: 0 1px 0 rgba(0, 0, 0, .08), 0 6px 16px rgba(255, 153, 0, .28);
+}
+
+.nav__actions .btn--primary:hover,
+.btn--cta:hover {
+  background: var(--amazon-dark);
+  border-color: var(--amazon-dark);
+  color: var(--amazon-ink);
+  transform: translateY(-1px);
+  box-shadow: 0 2px 0 rgba(0, 0, 0, .08), 0 10px 22px rgba(255, 153, 0, .38);
+}
+
+.nav__actions .btn--primary .icon,
+.btn--cta .icon { color: currentColor; }
+
+/* on the dark CTA band the orange still reads, keep it */
+.ctaband .btn--cta { box-shadow: 0 6px 20px rgba(255, 153, 0, .35); }
+
+/* --- before / after column emphasis in the comparison table -------------- */
+
+.batable thead th:nth-child(2) {
+  color: #fff;
+  background: var(--before-red);
+}
+
+.batable thead th:nth-child(5) {
+  color: #fff;
+  background: var(--after-green);
+}
+
+.batable tbody td:nth-child(2) {
+  background: var(--before-tint);
+  box-shadow: inset 3px 0 0 var(--before-red);
+}
+
+.batable tbody td:nth-child(5) {
+  background: var(--after-tint);
+  box-shadow: inset 3px 0 0 var(--after-green);
+}
+
+/* the four-panel story uses the same two colours */
+.bastory__panel--before { border-left-color: var(--before-red); background: var(--before-tint); }
+.bastory__panel--before .bastory__kicker { color: var(--before-red); }
+.bastory__panel--after { border-left-color: var(--after-green); background: var(--after-tint); }
+.bastory__panel--after .bastory__kicker { color: var(--after-green); }
+
+@media (max-width: 767.98px) {
+  /* stacked card layout: keep the colour cue on the label instead */
+  .batable tbody td:nth-child(2),
+  .batable tbody td:nth-child(5) { box-shadow: none; }
+  .batable tbody td:nth-child(2)::before { color: var(--before-red); }
+  .batable tbody td:nth-child(5)::before { color: var(--after-green); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav__actions .btn--primary:hover,
+  .btn--cta:hover { transform: none; }
+}
+
 /* --- what we do: problem cards ------------------------------------------ */
 
 .wwd-card {
@@ -7175,7 +7272,7 @@ body.no-disclaimer .disclaimer-bar { display: none; }
           '<h1 class="hero__title">' + esc(BRAND.tagline) + '</h1>' +
           '<p class="hero__sub">SiliconBridge turns technology and projects into international partners, funded pilots, commercial deals and scalable operations.</p>' +
           '<div class="hero__ctas">' +
-            '<a class="btn btn--primary" href="#/journey">Help Your Project Succeed</a>' +
+            '<a class="btn btn--cta" href="#/journey">Help Your Project Succeed</a>' +
             '<a class="btn btn--secondary" href="#/projects">Explore Opportunities</a>' +
           '</div>' +
           '<p class="hero__note">' + icon('i-check') + ' Selected Vietnam projects may qualify for our Success Partnership — no initial commercial fee.</p>' +
@@ -7265,7 +7362,7 @@ body.no-disclaimer .disclaimer-bar { display: none; }
       '<div class="ctaband__inner container">' +
         '<h2 class="ctaband__title">HAVE A PROJECT THAT SHOULD CROSS BORDERS?</h2>' +
         '<p class="ctaband__sub">We will identify what is missing, where to find it, and how to turn it into a commercial project.</p>' +
-        '<div class="ctaband__action"><a class="btn btn--primary" href="#/journey">HELP YOUR PROJECT SUCCEED</a></div>' +
+        '<div class="ctaband__action"><a class="btn btn--cta" href="#/journey">HELP YOUR PROJECT SUCCEED</a></div>' +
       '</div>' +
     '</section>';
   }
@@ -7373,7 +7470,7 @@ body.no-disclaimer .disclaimer-bar { display: none; }
       return '<div class="empty-state">' + icon('i-search', 'icon--lg') +
         '<h3>No mapped project matches this combination.</h3>' +
         '<p>Try removing a filter, or tell us about the project you have in mind — we map new opportunities every week.</p>' +
-        '<p><a class="btn btn--primary btn--sm" href="#/journey">Help your project succeed</a> ' +
+        '<p><a class="btn btn--cta btn--sm" href="#/journey">Help your project succeed</a> ' +
         '<button type="button" class="btn btn--ghost btn--sm" data-reset="1">Reset filters</button></p>' +
         '</div>';
     }
@@ -7405,7 +7502,7 @@ body.no-disclaimer .disclaimer-bar { display: none; }
       '<div class="ctaband__inner container">' +
         '<h2 class="ctaband__title">DO NOT SEE YOUR PROJECT HERE?</h2>' +
         '<p class="ctaband__sub">Send it to us. We will map the gap, the bridge and the partners it needs.</p>' +
-        '<div class="ctaband__action"><a class="btn btn--primary" href="#/journey">HELP YOUR PROJECT SUCCEED</a></div>' +
+        '<div class="ctaband__action"><a class="btn btn--cta" href="#/journey">HELP YOUR PROJECT SUCCEED</a></div>' +
       '</div>' +
     '</section>';
   }
@@ -7714,7 +7811,7 @@ body.no-disclaimer .disclaimer-bar { display: none; }
       '<div class="ctaband__inner container">' +
         '<h2 class="ctaband__title">NEED THIS BRIDGE FOR YOUR PROJECT?</h2>' +
         '<p class="ctaband__sub">Tell us what you already have and what is missing. We map the route in one working session.</p>' +
-        '<div class="ctaband__action"><a class="btn btn--primary" href="#/journey">HELP YOUR PROJECT SUCCEED</a></div>' +
+        '<div class="ctaband__action"><a class="btn btn--cta" href="#/journey">HELP YOUR PROJECT SUCCEED</a></div>' +
       '</div>' +
     '</section>';
   }
@@ -7822,7 +7919,7 @@ body.no-disclaimer .disclaimer-bar { display: none; }
       '<div class="ctaband__inner container">' +
         '<h2 class="ctaband__title">READY TO RUN THE PLAYBOOK ON YOUR PROJECT?</h2>' +
         '<p class="ctaband__sub">Start with the gap map. It takes one structured session.</p>' +
-        '<div class="ctaband__action"><a class="btn btn--primary" href="#/journey">HELP YOUR PROJECT SUCCEED</a></div>' +
+        '<div class="ctaband__action"><a class="btn btn--cta" href="#/journey">HELP YOUR PROJECT SUCCEED</a></div>' +
       '</div>' +
     '</section>';
   }
@@ -8020,7 +8117,7 @@ body.no-disclaimer .disclaimer-bar { display: none; }
       '<div class="ctaband__inner container">' +
         '<h2 class="ctaband__title">WHICH ONE IS YOUR PROJECT?</h2>' +
         '<p class="ctaband__sub">Answer four questions and we will map the gap, the region and the partners you need.</p>' +
-        '<div class="ctaband__action"><a class="btn btn--primary" href="#/journey">HELP YOUR PROJECT SUCCEED ' + icon('i-arrow-right') + '</a></div>' +
+        '<div class="ctaband__action"><a class="btn btn--cta" href="#/journey">HELP YOUR PROJECT SUCCEED ' + icon('i-arrow-right') + '</a></div>' +
       '</div>' +
     '</section>';
   }
@@ -8061,7 +8158,7 @@ body.no-disclaimer .disclaimer-bar { display: none; }
         '<h1 class="section-title">Success Partnership Stories</h1>' +
         '<p class="section-sub">See how a project can move from an idea, MoU, research programme or infrastructure opportunity into an international partnership, pilot, deal and scalable operation.</p>' +
         '<p class="notice">' + icon('i-shield') + ' For selected projects, SiliconBridge can align its compensation with measurable results.</p>' +
-        '<p style="margin-top:1.25rem"><a class="btn btn--primary" href="#/journey">HELP MY PROJECT SUCCEED ' + icon('i-arrow-right') + '</a></p>' +
+        '<p style="margin-top:1.25rem"><a class="btn btn--cta" href="#/journey">HELP MY PROJECT SUCCEED ' + icon('i-arrow-right') + '</a></p>' +
       '</div>' +
     '</section>' +
 
@@ -8131,7 +8228,7 @@ body.no-disclaimer .disclaimer-bar { display: none; }
       '<div class="ctaband__inner container">' +
         '<h2 class="ctaband__title">COULD YOUR PROJECT BE THE NEXT SUCCESS STORY?</h2>' +
         '<p class="ctaband__sub">Tell us where your project stands today, what is missing and where you want to go.</p>' +
-        '<div class="ctaband__action"><a class="btn btn--primary" href="#/journey">HELP YOUR PROJECT SUCCEED ' + icon('i-arrow-right') + '</a></div>' +
+        '<div class="ctaband__action"><a class="btn btn--cta" href="#/journey">HELP YOUR PROJECT SUCCEED ' + icon('i-arrow-right') + '</a></div>' +
       '</div>' +
     '</section>';
   }
@@ -9411,16 +9508,33 @@ body.no-disclaimer .disclaimer-bar { display: none; }
     }).join('');
   }
 
+  /* Brand mark: three cable-stayed pylons — one per region — on a shared deck. */
+  function brandMark() {
+    var pylon = function (x, colour) {
+      return '<g stroke="' + colour + '" stroke-width="1.7" stroke-linecap="round" fill="none">' +
+        '<line x1="' + x + '" y1="4" x2="' + x + '" y2="33"/>' +
+        '<line x1="' + (x - 11) + '" y1="33" x2="' + x + '" y2="8"/>' +
+        '<line x1="' + (x - 6) + '" y1="33" x2="' + x + '" y2="13"/>' +
+        '<line x1="' + (x + 11) + '" y1="33" x2="' + x + '" y2="8"/>' +
+        '<line x1="' + (x + 6) + '" y1="33" x2="' + x + '" y2="13"/>' +
+      '</g>';
+    };
+    return '<svg viewBox="0 0 112 40" role="img" aria-label="SiliconBridge">' +
+      pylon(19, '#1B4F9C') + pylon(56, '#F0A81E') + pylon(93, '#D7263D') +
+      '<line x1="3" y1="34.5" x2="109" y2="34.5" stroke="#16386B" stroke-width="2.4" stroke-linecap="round"/>' +
+    '</svg>';
+  }
+
   function renderNav() {
     return '' +
     '<div class="nav__inner container">' +
       '<a class="nav__logo" href="#/">' +
-        '<span class="nav__logo-mark" aria-hidden="true">' + icon('i-chip', 'icon--lg') + '</span>' +
+        '<span class="nav__logo-mark" aria-hidden="true">' + brandMark() + '</span>' +
         '<span>SiliconBridge</span>' +
       '</a>' +
       '<nav class="nav__links" aria-label="Primary">' + navLinks(false) + '</nav>' +
       '<div class="nav__actions">' +
-        '<a class="btn btn--primary btn--sm" href="#/journey">HELP YOUR PROJECT SUCCEED ' + icon('i-arrow-right') + '</a>' +
+        '<a class="btn btn--cta btn--sm" href="#/journey">HELP YOUR PROJECT SUCCEED ' + icon('i-arrow-right') + '</a>' +
         '<button type="button" class="nav__toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-mobile">' +
           icon('i-menu') +
         '</button>' +
@@ -9428,7 +9542,7 @@ body.no-disclaimer .disclaimer-bar { display: none; }
     '</div>' +
     '<div class="nav__mobile" id="nav-mobile">' +
       navLinks(true) +
-      '<a class="btn btn--primary btn--block btn--sm" href="#/journey" data-nav-mobile="1">Help Your Project Succeed ' + icon('i-arrow-right') + '</a>' +
+      '<a class="btn btn--cta btn--block btn--sm" href="#/journey" data-nav-mobile="1">Help Your Project Succeed ' + icon('i-arrow-right') + '</a>' +
     '</div>';
   }
 
@@ -9445,7 +9559,7 @@ body.no-disclaimer .disclaimer-bar { display: none; }
     return '' +
     '<div class="footer__grid container">' +
       '<div class="footer__brand">' +
-        '<p class="nav__logo">' + '<span class="nav__logo-mark" aria-hidden="true">' + icon('i-chip', 'icon--lg') + '</span>' +
+        '<p class="nav__logo">' + '<span class="nav__logo-mark" aria-hidden="true">' + brandMark() + '</span>' +
           '<span>SiliconBridge</span></p>' +
         '<p class="footer__blurb">' + esc(BRAND.positioning) + '. ' + esc(BRAND.secondary) + '</p>' +
         '<p class="footer__blurb">' + icon('i-map') + ' ' + esc(BRAND.locations) + '</p>' +
