@@ -5288,55 +5288,149 @@ body.no-disclaimer .disclaimer-bar { display: none; }
   .btn--cta:hover { transform: none; }
 }
 
-/* --- what we do: problem cards ------------------------------------------ */
+/* --- what we do: outputs list ------------------------------------------- */
 
-.wwd-card {
+.outputs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: .5rem 1.5rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.outputs__item {
   display: flex;
-  flex-direction: column;
+  align-items: flex-start;
   gap: .6rem;
-  padding: var(--card-pad);
+  padding: .7rem .9rem;
   background: var(--bg);
   border: 1px solid var(--line);
-  border-top: 3px solid var(--gold);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow-sm);
-  transition: transform var(--t) var(--ease), box-shadow var(--t) var(--ease);
+  border-radius: var(--radius-sm);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--navy);
+  line-height: 1.45;
 }
 
-.wwd-card:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+.outputs__item .icon {
+  width: 17px;
+  height: 17px;
+  flex: 0 0 auto;
+  margin-top: .15rem;
+  color: var(--after-green);
+}
 
-.wwd-card__icon {
+/* --- before / after result columns -------------------------------------- */
+
+.ba-cols {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: .75rem;
+  align-items: start;
+}
+
+@media (min-width: 900px) {
+  .ba-cols { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 1.25rem; }
+}
+
+.ba-cols__arrow {
   display: grid;
   place-items: center;
-  width: 44px;
-  height: 44px;
-  border-radius: 10px;
-  background: var(--blue-100);
-  color: var(--blue-600);
+  color: var(--gold);
+  transform: rotate(90deg);
 }
 
-.wwd-card__problem {
+@media (min-width: 900px) {
+  .ba-cols__arrow { transform: none; align-self: center; }
+}
+
+.ba-cols__arrow .icon { width: 26px; height: 26px; }
+
+.ba-col {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  background: var(--bg);
+}
+
+.ba-col__head {
+  padding: .7rem 1.1rem;
   font-size: var(--fs-micro);
   font-weight: 800;
-  letter-spacing: .06em;
+  letter-spacing: .12em;
   text-transform: uppercase;
-  color: var(--navy);
-  line-height: 1.4;
+  color: #fff;
 }
 
-.wwd-card__solution {
+.ba-col--before .ba-col__head { background: var(--before-red); }
+.ba-col--after .ba-col__head { background: var(--after-green); }
+
+.ba-col--before { background: var(--before-tint); }
+.ba-col--after { background: var(--after-tint); }
+
+.ba-col__list {
+  list-style: none;
+  margin: 0;
+  padding: .6rem 1.1rem 1rem;
+}
+
+.ba-col__list li {
+  position: relative;
+  padding: .45rem 0 .45rem 1.4rem;
+  font-size: var(--fs-sm);
+  line-height: 1.5;
+  color: var(--ink);
+  border-bottom: 1px solid rgba(16, 42, 67, .07);
+}
+
+.ba-col__list li:last-child { border-bottom: 0; }
+
+.ba-col__list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: .95em;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+
+.ba-col--before .ba-col__list li::before { background: var(--before-red); }
+.ba-col--after .ba-col__list li::before { background: var(--after-green); }
+
+/* --- the measurement line ------------------------------------------------ */
+
+.measure-band {
   display: flex;
   align-items: center;
-  gap: .35rem;
-  font-weight: 700;
-  color: var(--blue-600);
+  gap: .9rem;
+  margin-top: var(--gap);
+  padding: 1.1rem 1.4rem;
+  background: var(--navy);
+  color: #fff;
+  border-radius: var(--radius);
+  border-left: 5px solid var(--gold);
   font-size: var(--fs-md);
-  line-height: 1.35;
+  line-height: 1.55;
 }
 
-.wwd-card__solution .icon { width: 16px; height: 16px; flex: 0 0 auto; }
+.measure-band .icon { flex: 0 0 auto; color: var(--gold); }
 
-.wwd-card__body { font-size: var(--fs-sm); color: var(--muted); line-height: 1.6; }
+.measure-band strong { color: #fff; font-weight: 800; }
+
+/* --- input / output / result table --------------------------------------- */
+
+.iotable { min-width: 640px; }
+
+.iotable thead th:nth-child(1) { background: var(--before-tint); color: var(--before-red); }
+.iotable thead th:nth-child(2) { background: var(--blue-100); color: var(--blue-600); }
+.iotable thead th:nth-child(3) { background: var(--after-tint); color: var(--after-green); }
+
+.iotable tbody td:nth-child(3) { font-weight: 700; color: var(--after-green); }
+
+@media (max-width: 767.98px) { .iotable { min-width: 0; } }
 
 /* --- project -> gap -> bridge -> ... -> scale chain ---------------------- */
 
@@ -5430,8 +5524,6 @@ body.no-disclaimer .disclaimer-bar { display: none; }
 .bastory__arrow .icon { width: 20px; height: 20px; }
 
 @media (prefers-reduced-motion: reduce) {
-  .wwd-card { transition: none; }
-  .wwd-card:hover { transform: none; }
 }
 
 /* --- attribution strip -------------------------------------------------- */
@@ -7958,40 +8050,50 @@ body.no-disclaimer .disclaimer-bar { display: none; }
      9b. WHAT WE DO / SUCCESS PARTNERSHIP STORIES
      ========================================================================= */
 
-  var WHAT_WE_DO = [
-    { problem: 'I have a project but something is missing',
-      solution: 'Gap Analysis + International Consortium',
-      icon: 'i-search',
-      body: 'We assess the project against eight gap categories, separate the blocking gap from the noise, and assemble the companies, universities and investors that close it.',
-      products: ['bridgeproject'] },
-    { problem: 'I have technology but no customers',
-      solution: 'Market Bridge',
-      icon: 'i-target',
-      body: 'We turn a technical capability into something a buyer can evaluate, then take it to named accounts in the target market rather than to a segment.',
-      products: ['bridgemarket'] },
-    { problem: 'I have research but no commercial path',
-      solution: 'Research-to-Market',
-      icon: 'i-flask',
-      body: 'We find the industrial application owner, structure the IP and licensing, and build the demonstrator that makes a pilot possible.',
-      products: ['bridgecommercialize'] },
-    { problem: 'I need technology or suppliers',
-      solution: 'Partner & Supplier Bridge',
-      icon: 'i-truck',
-      body: 'We qualify foreign technology and supplier options on capability, support footprint and commercial terms — not on catalogue coverage.',
-      products: ['bridgesupplier', 'bridgetech'] },
-    { problem: 'I need capital',
-      solution: 'Capital Bridge',
-      icon: 'i-coins',
-      body: 'We define the fundable unit, prepare the evidence investors and public instruments actually ask for, and coordinate the financing route.',
-      products: ['bridgecapital'] },
-    { problem: 'I have partners but nothing is moving',
-      solution: 'Project Structuring + Pilot Factory',
-      icon: 'i-handshake',
-      body: 'An MoU is not a project. We convert intent into scope, governance, funding and a measurable commercial event with a date on it.',
-      products: ['bridgeproject', 'bridgescale'] }
+  var OUTPUTS = [
+    'Qualified technology or supplier partners',
+    'International consortium formation',
+    'Customer introductions',
+    'Pilot or PoC structure',
+    'Research commercialization pathway',
+    'Packaging / foundry / MPW access',
+    'Investor or project-finance connections',
+    'Workforce and university-industry programmes',
+    'Market-entry structure',
+    'Implementation roadmap'
   ];
 
-  var VALUE_CHAIN = ['PROJECT', 'GAP', 'BRIDGE', 'PARTNERS', 'PILOT', 'DEAL', 'SCALE'];
+  var RESULTS_BEFORE = [
+    'Fragmented capabilities',
+    'MoUs without execution',
+    'Technology without customers',
+    'Research without commercialization',
+    'Projects without funding',
+    'Suppliers without market access'
+  ];
+
+  var RESULTS_AFTER = [
+    'Connected international consortium',
+    'Funded or executable pilot',
+    'Qualified customers and suppliers',
+    'Research moving toward product or licensing',
+    'Investment-ready project',
+    'Commercial agreement',
+    'International market expansion',
+    'Recurring revenue or scalable operations'
+  ];
+
+  /* Input -> what we build -> what it is meant to become. */
+  var IO_RESULTS = [
+    ['Project with missing capabilities', 'Gap map + qualified partners', 'Executable consortium'],
+    ['Technology without customers', 'Market validation + introductions', 'Pilot / first customer'],
+    ['Research programme', 'Industry application + commercialization path', 'Prototype / licence / spinout'],
+    ['Manufacturing project', 'Technology + supplier ecosystem', 'Qualified supply chain'],
+    ['Expansion objective', 'Market-entry partners + local structure', 'New-country revenue'],
+    ['Investment need', 'Project packaging + investor connections', 'Funding / FID readiness']
+  ];
+
+  var VALUE_CHAIN = ['PROJECT', 'GAP', 'RIGHT PARTNERS', 'PILOT', 'DEAL', 'SCALE'];
 
   /* Before → Gap → SiliconBridge → After for every mapped project.
      Every target state here is illustrative, never a reported result. */
@@ -8075,49 +8177,123 @@ body.no-disclaimer .disclaimer-bar { display: none; }
   }
 
   function viewWhatWeDo() {
-    var cards = WHAT_WE_DO.map(function (w) {
-      return '<article class="wwd-card reveal">' +
-        '<p class="wwd-card__icon">' + icon(w.icon, 'icon--lg') + '</p>' +
-        '<h3 class="wwd-card__problem">' + esc(w.problem) + '</h3>' +
-        '<p class="wwd-card__solution">' + icon('i-arrow-right') + ' ' + esc(w.solution) + '</p>' +
-        '<p class="wwd-card__body">' + esc(w.body) + '</p>' +
-        '<p class="project-card__chips">' + w.products.map(productChip).join('') + '</p>' +
-      '</article>';
-    }).join('');
-
     var chain = VALUE_CHAIN.map(function (step, i) {
       return (i > 0 ? '<span class="chainflow__arrow" aria-hidden="true">' + icon('i-arrow-down') + '</span>' : '') +
         '<span class="chainflow__step">' + esc(step) + '</span>';
+    }).join('');
+
+    var outputs = '<ul class="outputs">' + OUTPUTS.map(function (o) {
+      return '<li class="outputs__item">' + icon('i-check') + '<span>' + esc(o) + '</span></li>';
+    }).join('') + '</ul>';
+
+    var baCol = function (kind, title, items) {
+      return '<div class="ba-col ba-col--' + kind + '">' +
+        '<p class="ba-col__head">' + esc(title) + '</p>' +
+        '<ul class="ba-col__list">' + items.map(function (i) {
+          return '<li>' + esc(i) + '</li>';
+        }).join('') + '</ul>' +
+      '</div>';
+    };
+
+    var ioRows = IO_RESULTS.map(function (r) {
+      return '<tr>' +
+        '<td data-th="Input"><strong>' + esc(r[0]) + '</strong></td>' +
+        '<td data-th="SiliconBridge output">' + esc(r[1]) + '</td>' +
+        '<td data-th="Target result">' + esc(r[2]) + '</td>' +
+      '</tr>';
     }).join('');
 
     return '' +
     '<section class="section">' +
       '<div class="container">' +
         '<p class="section-eyebrow">WHAT WE DO</p>' +
-        '<h1 class="section-title">We start with the problem, not the service.</h1>' +
-        '<p class="section-sub">Semiconductor and industrial projects rarely stall because a capability does not exist anywhere. They stall because it exists somewhere else — in another company, another country, another part of the value chain. Find the sentence below that sounds like your project.</p>' +
+        '<h1 class="section-title">We connect the missing pieces that stop semiconductor projects from moving forward.</h1>' +
       '</div>' +
     '</section>' +
-    '<section class="section section--alt section--tight">' +
+
+    '<section class="section section--alt">' +
       '<div class="container">' +
-        '<div class="grid grid--3">' + cards + '</div>' +
+        sectionHead({
+          eyebrow: 'WHAT PROBLEM DO WE SOLVE?',
+          title: 'Capabilities are rarely absent. They are fragmented.',
+          sub: 'Semiconductor projects rarely stall because one capability is completely missing. They stall because the capabilities they need — technology, talent, suppliers, manufacturing, customers, capital, research or market access — are spread across different organisations, countries and stages of the value chain.'
+        }) +
       '</div>' +
     '</section>' +
+
     '<section class="section">' +
       '<div class="container">' +
         sectionHead({
-          eyebrow: 'THE SAME CHAIN EVERY TIME',
-          title: 'Project → Gap → Bridge → Partners → Pilot → Deal → Scale.',
-          sub: 'Whichever problem you started from, the route through is the same. Only the missing piece changes.'
+          eyebrow: 'WHAT SILICONBRIDGE DOES',
+          title: 'We identify the missing capabilities, find where they exist, and connect the right organisations to move the project forward.'
         }) +
         '<div class="chainflow">' + chain + '</div>' +
       '</div>' +
     '</section>' +
+
+    '<section class="section section--alt">' +
+      '<div class="container">' +
+        sectionHead({
+          eyebrow: 'WHAT ARE THE OUTPUTS?',
+          title: 'What our work actually produces.',
+          sub: 'The immediate outputs of an engagement can include any of the following.'
+        }) +
+        outputs +
+      '</div>' +
+    '</section>' +
+
+    '<section class="section">' +
+      '<div class="container">' +
+        sectionHead({
+          eyebrow: 'WHAT RESULTS ARE WE TRYING TO CREATE?',
+          title: 'The goal is not more introductions. It is measurable project progress.'
+        }) +
+        '<div class="ba-cols">' +
+          baCol('before', 'Before', RESULTS_BEFORE) +
+          '<div class="ba-cols__arrow" aria-hidden="true">' + icon('i-arrow-right') + '</div>' +
+          baCol('after', 'After', RESULTS_AFTER) +
+        '</div>' +
+        '<p class="measure-band reveal">' + icon('i-trend', 'icon--lg') +
+          '<span>We measure success by what moves forward: <strong>partners engaged, pilots launched, deals signed, investment secured and projects scaled.</strong></span>' +
+        '</p>' +
+        '<div class="section-head" style="margin-top:2.5rem">' +
+          '<h3 class="section-title">See what the transformation looks like</h3>' +
+        '</div>' +
+        '<p style="text-align:center">' +
+          '<a class="btn btn--primary" href="#/success-stories">VIEW SUCCESS PARTNERSHIP STORIES ' + icon('i-arrow-right') + '</a>' +
+        '</p>' +
+      '</div>' +
+    '</section>' +
+
+    '<section class="section section--alt">' +
+      '<div class="container">' +
+        sectionHead({
+          eyebrow: 'INPUT → OUTPUT → RESULT',
+          title: 'Where you start, what we build, what it becomes.',
+          sub: 'Every project starts differently. The objective is always the same: convert disconnected capabilities into measurable progress.'
+        }) +
+        '<div class="ecotable-wrap"><table class="ecotable iotable">' +
+          '<thead><tr>' +
+            '<th scope="col">Input</th>' +
+            '<th scope="col">SiliconBridge output</th>' +
+            '<th scope="col">Target result</th>' +
+          '</tr></thead>' +
+          '<tbody>' + ioRows + '</tbody>' +
+        '</table></div>' +
+        '<p class="notice">' + icon('i-alert') + ' Target results describe what an engagement is structured to achieve. They are objectives, not reported outcomes.</p>' +
+      '</div>' +
+    '</section>' +
+
     '<section class="ctaband">' +
       '<div class="ctaband__inner container">' +
-        '<h2 class="ctaband__title">WHICH ONE IS YOUR PROJECT?</h2>' +
-        '<p class="ctaband__sub">Answer four questions and we will map the gap, the region and the partners you need.</p>' +
-        '<div class="ctaband__action"><a class="btn btn--cta" href="#/journey">HELP YOUR PROJECT SUCCEED ' + icon('i-arrow-right') + '</a></div>' +
+        '<div>' +
+          '<p class="ctaband__title">CONVERT DISCONNECTED CAPABILITIES INTO PROGRESS</p>' +
+          '<p class="ctaband__sub">Every project starts differently. The objective is always the same.</p>' +
+        '</div>' +
+        '<div class="ctaband__action">' +
+          '<a class="btn btn--secondary" href="#/success-stories">SEE SUCCESS PARTNERSHIP STORIES ' + icon('i-arrow-right') + '</a> ' +
+          '<a class="btn btn--cta" href="#/journey">HELP YOUR PROJECT SUCCEED ' + icon('i-arrow-right') + '</a>' +
+        '</div>' +
       '</div>' +
     '</section>';
   }
