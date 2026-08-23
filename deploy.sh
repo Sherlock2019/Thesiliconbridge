@@ -58,14 +58,20 @@ else
 fi
 
 if [[ "$MODE" == "remove" ]]; then
-  rm -rf "$WEBROOT"
+  # Swap the config out and reload FIRST, then delete the files. Deleting the
+  # web root while nginx still points at it makes it serve 500s until reload.
   if [[ -n "$ENABLED_DIR" ]]; then
     rm -f "$ENABLED_DIR/$SITE_NAME" "$AVAIL_DIR/$SITE_NAME"
     [[ -f "$AVAIL_DIR/default" ]] && ln -sf "$AVAIL_DIR/default" "$ENABLED_DIR/default"
   else
     rm -f "$AVAIL_DIR/$SITE_NAME.conf"
   fi
-  nginx -t && systemctl reload nginx
+  if nginx -t 2>/dev/null; then
+    systemctl reload nginx
+    # reload is asynchronous: let the old workers retire before the root goes
+    sleep 1
+  fi
+  rm -rf "$WEBROOT"
   echo "removed. nginx default site restored."
   exit 0
 fi
@@ -128,7 +134,14 @@ if ! nginx -t 2>/tmp/nginx-test.log; then
 fi
 
 systemctl enable nginx >/dev/null 2>&1 || true
-systemctl restart nginx
+# Reload rather than restart when nginx is already up: a restart drops
+# in-flight connections, a reload does not.
+if systemctl is-active --quiet nginx; then
+  systemctl reload nginx
+else
+  systemctl start nginx
+fi
+sleep 1
 
 public_ip() {
   local tok ip
