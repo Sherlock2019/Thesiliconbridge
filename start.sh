@@ -69,6 +69,48 @@ if [[ -f "$PIDFILE" ]] && kill -0 "$(cat "$PIDFILE")" 2>/dev/null; then
   exit 1
 fi
 
+# Is the port already taken? Check up front: binding blind turns this into an
+# unreadable Python "Address already in use" traceback.
+port_busy() {
+  local p="$1"
+  if command -v ss >/dev/null 2>&1; then
+    ss -lntH "sport = :$p" 2>/dev/null | grep -q . && return 0
+  elif command -v netstat >/dev/null 2>&1; then
+    netstat -lnt 2>/dev/null | awk '{print $4}' | grep -qE "[:.]$p\$" && return 0
+  fi
+  return 1
+}
+
+port_holder() {
+  local p="$1"
+  command -v ss >/dev/null 2>&1 || return 0
+  ss -lptnH "sport = :$p" 2>/dev/null |
+    grep -oE 'users:\(\("[^"]+"' | grep -oE '"[^"]+"' | tr -d '"' | sort -u | head -3
+}
+
+if port_busy "$PORT"; then
+  HOLDER="$(port_holder "$PORT" | paste -sd, - || true)"
+  echo "error: port $PORT is already in use${HOLDER:+ by: $HOLDER}." >&2
+  echo >&2
+  if [[ "$HOLDER" == *nginx* ]]; then
+    echo "  nginx already owns this port — publish the page through it instead:" >&2
+    echo "      sudo $ROOT/deploy.sh" >&2
+    echo >&2
+    echo "  that serves index.html on port 80 permanently and survives reboots." >&2
+  elif [[ "$HOLDER" == *apache* || "$HOLDER" == *httpd* ]]; then
+    echo "  apache owns this port. Either stop it:" >&2
+    echo "      sudo systemctl disable --now apache2   # or httpd" >&2
+    echo "      sudo $0${ORIG_ARGS[*]+ ${ORIG_ARGS[*]}}" >&2
+    echo "  or serve the page on a different port:  $0 -p 8080" >&2
+  else
+    echo "  see exactly what holds it:" >&2
+    echo "      sudo ss -lptn 'sport = :$PORT'" >&2
+    echo >&2
+    echo "  then stop that service, or use another port:  $0 -p 8080" >&2
+  fi
+  exit 1
+fi
+
 # This host's public IP: EC2 metadata (v2, then v1), then a public lookup,
 # then whatever the primary interface has. Every probe is time-capped so the
 # script never stalls on a network that will not answer.
